@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Pengumuman Kelulusan Tunas Gurindam Corps Akt 7 2025/2026</title>
+
+
+    <style>
+      /* Global mobile-first styles */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+
+      /* Allow text selection only on specific elements */
+      input,
+      textarea,
+      button,
+      .result-passed,
+      .result-not-found,
+      .result-admin {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+
+      /* Ensure buttons are clickable */
+      button {
+        pointer-events: auto !important;
+        cursor: pointer !important;
+      }
+
+      /* Gradien biru dominan */
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        min-height: calc(var(--vh, 1vh) * 100); /* Fix for mobile viewport */
+        text-align: center;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      /* Container umum */
+      .container {
+        background: rgba(255 255 255 / 0.1);
+        border-radius: 16px;
+        padding: 2.5rem 3rem;
+        max-width: 600px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        width: 90%;
+        position: relative;
+      }
+      /* Logo bulat */
+      .logo-circle {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 15px rgba(255 255 255 / 0.7);
+        user-select: none;
+      }
+      /* Logo gambar */
+      .logo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+      h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+        user-select: none;
+      }
+      /* Tombol */
+      button {
+        background-color: #2563eb;
+        border: none;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.6);
+        min-height: 48px; /* Better touch target */
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+      button:hover {
+        background-color: #1e40af;
+        box-shadow: 0 6px 18px rgba(30, 64, 175, 0.8);
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.6);
+      }
+
+      /* Better touch feedback for mobile */
+      @media (hover: none) and (pointer: coarse) {
+        button:hover {
+          transform: none;
+          background-color: #2563eb;
+        }
+
+        button:active {
+          background-color: #1e40af;
+          transform: scale(0.98);
+        }
+      }
+      /* Halaman cek kelulusan */
+      #check-page {
+        display: none;
+        background: rgba(255, 255, 255, 0.98);
+        color: #1e40af;
+        padding: 2.5rem 3rem;
+        border-radius: 20px;
+        max-width: 800px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        width: 95%;
+        text-align: left;
+        position: relative;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      /* Form layout dengan kolom */
+      .form-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .form-section {
+        background: rgba(59, 130, 246, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .form-section h4 {
+        color: #1e40af;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      #check-page h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        font-size: 1.8rem;
+        user-select: none;
+      }
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+        user-select: none;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        font-size: 16px; /* Prevents zoom on iOS/Android */
+        border-radius: 8px;
+        border: 2px solid #3b82f6;
+        margin-bottom: 1.2rem;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: white;
+        min-height: 48px; /* Better touch target */
+      }
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        outline: none;
+        border-color: #1e40af;
+        box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+        transform: none; /* Prevent zoom on focus */
+      }
+
+      /* Prevent zoom on input focus for mobile */
+      @media screen and (max-width: 768px) {
+        input[type="text"],
+        input[type="password"] {
+          font-size: 16px !important;
+          transform: translateZ(0);
+          -webkit-transform: translateZ(0);
+        }
+      }
+      #check-btn,
+      #back-btn,
+      #admin-logout-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+      #result {
+        margin-top: 1.5rem;
+        font-weight: 700;
+        font-size: 1.2rem;
+        min-height: 3rem;
+        user-select: text;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #admin-list {
+        margin-top: 1.5rem;
+        max-height: 300px;
+        overflow-y: auto;
+        border-top: 2px solid #3b82f6;
+        padding-top: 1rem;
+      }
+      #admin-list ul {
+        list-style: none;
+        padding-left: 0;
+        color: #1e40af;
+        font-weight: 600;
+      }
+      #admin-list li {
+        padding: 0.3rem 0;
+        border-bottom: 1px solid #cbd5e1;
+        user-select: text;
+      }
+      /* Admin login form */
+      #admin-login {
+        display: none;
+        margin-top: 1rem;
+      }
+      #admin-login label {
+        margin-top: 0.5rem;
+      }
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container,
+        #check-page {
+          padding: 1.8rem 2rem;
+          margin: 1rem;
+        }
+        .logo-circle {
+          width: 100px;
+          height: 100px;
+        }
+        h1,
+        #check-page h2 {
+          font-size: 1.6rem;
+        }
+        button {
+          padding: 0.8rem 2.5rem;
+          font-size: 1.2rem;
+          min-height: 48px; /* Better touch target */
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container,
+        #check-page {
+          padding: 1.5rem 1.8rem;
+          margin: 0.5rem;
+        }
+        .logo-circle {
+          width: 90px;
+          height: 90px;
+        }
+        .logo-text {
+          font-size: 2.2rem;
+        }
+        h1,
+        #check-page h2 {
+          font-size: 1.4rem;
+        }
+        button {
+          padding: 0.9rem 2rem;
+          font-size: 1.1rem;
+          min-height: 48px;
+        }
+        input[type="text"],
+        input[type="password"] {
+          padding: 0.8rem 1rem;
+          font-size: 16px !important; /* Prevents zoom on mobile */
+          min-height: 48px;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+        }
+      }
+
+      /* Extra small screens (Android phones) */
+      @media (max-width: 360px) {
+        .container,
+        #check-page {
+          padding: 1.2rem 1.5rem;
+          margin: 0.3rem;
+          max-width: 95%;
+        }
+        .logo-circle {
+          width: 80px;
+          height: 80px;
+        }
+        h1,
+        #check-page h2 {
+          font-size: 1.3rem;
+          line-height: 1.2;
+        }
+        button {
+          padding: 1rem 1.5rem;
+          font-size: 1rem;
+          min-height: 48px;
+          width: 100%;
+          margin-bottom: 0.5rem;
+        }
+        input[type="text"],
+        input[type="password"] {
+          padding: 0.9rem 1rem;
+          font-size: 16px !important; /* Prevents zoom on mobile */
+          min-height: 48px;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+          border-radius: 12px; /* Larger radius for better mobile UX */
+        }
+        #countdown {
+          font-size: 1rem;
+        }
+        .result-passed,
+        .result-not-found,
+        .result-admin {
+          font-size: 1.4rem;
+          padding: 1rem 1.5rem;
+        }
+      }
+      /* Styles for result display */
+      .result-passed {
+        color: #22c55e;
+        font-size: 1.6rem;
+        font-weight: 800;
+        animation: fadeInUp 1s ease-out, glow 2s ease-in-out infinite alternate;
+        text-align: center;
+        margin: 1.5rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(34, 197, 94, 0.1),
+          rgba(34, 197, 94, 0.05)
+        );
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        border: 2px solid #22c55e;
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .result-passed::before {
+        content: "🎉";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        animation: bounce 1s ease-in-out;
+      }
+      .result-passed::after {
+        content: "✅";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        animation: bounce 1s ease-in-out 0.2s;
+      }
+
+      .result-not-found {
+        color: #ef4444;
+        font-size: 1.4rem;
+        font-weight: 700;
+        animation: fadeIn 0.8s ease-in, shake 0.5s ease-in-out 0.8s;
+        text-align: center;
+        margin: 1.5rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.1),
+          rgba(239, 68, 68, 0.05)
+        );
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        border: 2px solid #ef4444;
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        position: relative;
+      }
+      .result-not-found::before {
+        content: "❌";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+
+      .result-admin {
+        color: #f59e0b;
+        font-size: 1.4rem;
+        font-weight: 700;
+        animation: fadeIn 0.8s ease-in, pulse 2s ease-in-out infinite;
+        text-align: center;
+        margin: 1.5rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(245, 158, 11, 0.1),
+          rgba(245, 158, 11, 0.05)
+        );
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        border: 2px solid #f59e0b;
+        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        position: relative;
+      }
+      .result-admin::before {
+        content: "🔐";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes glow {
+        from {
+          box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+        to {
+          box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6),
+            0 0 30px rgba(34, 197, 94, 0.4);
+        }
+      }
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Music Control Styles */
+      #music-control {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 10;
+      }
+
+      #music-btn {
+        background: rgba(255, 255, 255, 0.95);
+        border: 2px solid #4f46e5;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #4f46e5;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+
+      #music-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+        background: rgba(255, 255, 255, 1);
+      }
+
+      #music-btn.playing {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: white;
+        border-color: #16a34a;
+        animation: pulse 2s infinite;
+      }
+
+      #music-btn.muted {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        border-color: #dc2626;
+      }
+
+      /* Enhanced control panel styles */
+      #control-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      #quick-check-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(5, 150, 105, 0.5);
+        background: linear-gradient(135deg, #047857, #065f46);
+      }
+
+      #quick-check-btn:active {
+        transform: scale(0.95);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Mobile responsive for control panel */
+      @media (max-width: 768px) {
+        #control-panel {
+          top: 15px;
+          right: 15px;
+        }
+
+        #music-btn,
+        #quick-check-btn {
+          width: 45px;
+          height: 45px;
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        #control-panel {
+          top: 10px;
+          right: 10px;
+        }
+
+        #music-btn,
+        #quick-check-btn {
+          width: 40px;
+          height: 40px;
+          font-size: 14px;
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+      /* Glowing black text */
+      .glowing-gold {
+        color: #000000;
+        text-shadow: 0 0 10px #000000, 0 0 20px #000000, 0 0 30px #000000;
+        animation: glow-black 2s ease-in-out infinite alternate;
+        font-weight: bold;
+      }
+
+      /* Detail link styling */
+      .detail-link {
+        transition: all 0.3s ease;
+      }
+
+      .detail-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4) !important;
+      }
+      @keyframes glow-black {
+        from {
+          text-shadow: 0 0 10px #000000, 0 0 20px #000000, 0 0 30px #000000;
+        }
+        to {
+          text-shadow: 0 0 20px #000000, 0 0 30px #000000, 0 0 40px #000000,
+            0 0 50px #000000;
+        }
+      }
+      @keyframes glow-gold {
+        from {
+          text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #ffd700;
+        }
+        to {
+          text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700, 0 0 40px #ffd700,
+            0 0 50px #ffd700;
+        }
+      }
+      /* Styles for admin table */
+      #student-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      #student-table th,
+      #student-table td {
+        padding: 0.75rem;
+        border: 1px solid #3b82f6;
+        text-align: left;
+        font-weight: 600;
+      }
+      #student-table th {
+        background: linear-gradient(135deg, #1e40af, #3b82f6);
+        color: white;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      #student-table tr:nth-child(even) {
+        background-color: rgba(59, 130, 246, 0.05);
+      }
+      #student-table tr:hover {
+        background-color: rgba(59, 130, 246, 0.1);
+        transition: background-color 0.3s ease;
+      }
+      #student-table td:first-child {
+        font-weight: 700;
+        color: #1e40af;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Music -->
+    <audio id="bg-music" autoplay loop preload="auto">
+      <source
+        src="Awarding Background Music for Nomination Show and Ceremony Opening.mp3"
+        type="audio/mpeg"
+      />
+      Your browser does not support the audio element.
+    </audio>
+
+
+    <!-- Halaman Sambutan -->
+    <div
+      class="container"
+      id="welcome-page"
+      role="main"
+      aria-label="Halaman sambutan pengumuman kelulusan"
+    >
+      <div class="logo-circle" aria-hidden="true">
+        <img
+          src="242104513_266398215333645_4612524844173446882_n.jpg"
+          alt="Logo TGC"
+          class="logo-image"
+          aria-label="Logo Tunas Gurindam Corps"
+        />
+      </div>
+      <h1>PENGUMUMAN KELULUSAN ANGGOTA TUNAS GURINDAM CORPS AKT 7 2025/2026</h1>
+      <div
+        id="countdown"
+        style="
+          font-size: 1.2rem;
+          color: #3b82f6;
+          margin: 1rem 0;
+          text-align: center;
+        "
+      ></div>
+
+      <!-- Main Action Buttons -->
+      <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin: 2rem 0;">
+        <button id="main-check-graduation-btn" style="background-color: #059669; position: relative; z-index: 5; padding: 1rem 2rem; font-size: 1.2rem; font-weight: bold; border-radius: 15px; box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);">
+          🎓 📋 Cek Kelulusan Anda
+        </button>
+
+        <button id="main-admin-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; padding: 1rem 2rem; border-radius: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3); transition: all 0.3s ease;">
+          🔐 Admin Panel
+        </button>
+      </div>
+
+      <!-- Footer Information -->
+      <div
+        style="
+          margin-top: 2rem;
+          padding: 1.5rem;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 15px;
+          backdrop-filter: blur(10px);
+        "
+      >
+        <div
+          style="
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+          "
+        >
+          <p>
+            🚀 Sistem Pengumuman Kelulusan Tunas Gurindam Corps Akt 7 2025/2026
+          </p>
+          <p>
+            💡 Halaman utama pengumuman kelulusan
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Halaman Cek Kelulusan -->
+    <section id="check-page" role="main" aria-label="Halaman cek kelulusan">
+      <h2>Pengumuman Kelulusan</h2>
+      <p
+        id="current-time"
+        style="font-size: 0.9rem; color: #3b82f6; margin-bottom: 1rem"
+      ></p>
+
+      <form id="check-form" autocomplete="off" aria-describedby="desc-check">
+        <label for="name-input">Masukkan Nama Lengkap atau ID Peserta:</label>
+        <input
+          type="text"
+          id="name-input"
+          name="name"
+          placeholder="Contoh: AHMAD atau TGC00001"
+          aria-required="true"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+
+        <button type="submit" id="check-btn">Cek Kelulusan</button>
+        <button
+          type="button"
+          id="back-btn"
+          style="background-color: #1e40af; margin-top: 1rem"
+        >
+          Kembali ke Sambutan
+        </button>
+      </form>
+
+      <div id="result" role="alert" aria-live="polite"></div>
+    </section>
+
+    <script>
+      // Mobile error handling and compatibility fixes
+      window.addEventListener("error", function (e) {
+        console.log("Error caught:", e.error);
+        // Prevent errors from breaking the app
+        return true;
+      });
+
+      window.addEventListener("unhandledrejection", function (e) {
+        console.log("Unhandled promise rejection:", e.reason);
+        e.preventDefault();
+      });
+
+      // Prevent context menu on mobile
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      // Prevent text selection on mobile (except inputs)
+      document.addEventListener("selectstart", function (e) {
+        if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+          e.preventDefault();
+        }
+      });
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("Loading data from localStorage");
+        loadStudentsFromStorage();
+      });
+
+
+      // Legacy localStorage functions (fallback)
+      function saveStudentsToStorage() {
+        try {
+          localStorage.setItem(
+            "tunasGurindamStudents",
+            JSON.stringify(students)
+          );
+        } catch (e) {
+          console.log("LocalStorage error:", e);
+          alert(
+            "Terjadi kesalahan saat menyimpan data. Silakan refresh halaman."
+          );
+        }
+      }
+
+      function loadStudentsFromStorage() {
+        try {
+          const saved = localStorage.getItem("tunasGurindamStudents");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            Object.keys(students).forEach((key) => delete students[key]);
+            Object.assign(students, parsed);
+          } else {
+            saveStudentsToStorage();
+          }
+        } catch (e) {
+          console.log("Error loading data:", e);
+          saveStudentsToStorage();
+        }
+      }
+
+      // Data siswa awal
+      let students = {
+        TGC00001: { nama: "AHMAD", status: "LULUS" },
+        TGC00002: { nama: "SITI", status: "LULUS" },
+        TGC00003: { nama: "BUDI", status: "TIDAK LULUS" },
+        TGC00004: { nama: "RINA", status: "LULUS" },
+        TGC00005: { nama: "DENI", status: "LULUS" },
+        TGC00006: { nama: "LINA", status: "TIDAK LULUS" },
+        TGC00007: { nama: "BAIM", status: "LULUS" },
+        TGC00008: { nama: "FARAH", status: "LULUS" },
+        TGC00009: { nama: "GILANG", status: "TIDAK LULUS" },
+        TGC00010: { nama: "HANA", status: "LULUS" },
+        TGC00011: { nama: "DONI", status: "TIDAK LULUS" },
+        TGC00012: { nama: "SARI", status: "TIDAK LULUS" },
+        TGC00013: { nama: "REZA", status: "LULUS" },
+        TGC00014: { nama: "NOVA", status: "TIDAK LULUS" },
+        TGC00015: { nama: "ANDI", status: "LULUS" },
+        TGC00016: { nama: "OKA", status: "LULUS" },
+      };
+
+      // Muat data dari localStorage saat halaman dimuat
+      loadStudentsFromStorage();
+
+      // Waktu pengumuman dibuka: 8 September 2025 pukul 21:55 WIB (UTC+7)
+      // WIB = UTC+7, jadi 21:55 WIB = 14:55 UTC
+      function getWaktuPengumuman() {
+        // Check localStorage first
+        const saved = localStorage.getItem("tunasGurindamReleaseDate");
+        if (saved) {
+          return new Date(saved);
+        }
+
+        // For testing purposes, set release date to current time + 1 minute
+        // Comment out this line and uncomment the line below for production
+        return new Date(Date.now() + 60000); // Current time + 1 minute
+
+        // Production release date:
+        // return new Date(Date.UTC(2025, 8, 8, 14, 55, 0)); // bulan 8 = September (0-based)
+      }
+
+      let releaseDate;
+      // Initialize release date
+      releaseDate = getWaktuPengumuman();
+      updateCountdown();
+
+      // Elemen DOM
+      const welcomePage = document.getElementById("welcome-page");
+      const checkPage = document.getElementById("check-page");
+      const backBtn = document.getElementById("back-btn");
+      const checkForm = document.getElementById("check-form");
+      const nameInput = document.getElementById("name-input");
+      const nameLabel = document.querySelector('label[for="name-input"]');
+      const resultDiv = document.getElementById("result");
+      const currentTimeDiv = document.getElementById("current-time");
+      const countdownDiv = document.getElementById("countdown");
+
+      // Debug: Ensure buttons are found
+      console.log("DOM Elements loaded:");
+      console.log("backBtn:", backBtn);
+      console.log(
+        "checkGraduationBtn:",
+        document.getElementById("check-graduation-btn")
+      );
+
+      // Ensure buttons are enabled
+      if (backBtn) {
+        backBtn.disabled = false;
+        backBtn.style.pointerEvents = "auto";
+        console.log("Back button enabled");
+      }
+      // Admin access is now available via text link only
+
+      // Fungsi untuk update tanggal dan waktu
+      function updateCurrentTime() {
+        const now = new Date();
+        const options = {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        };
+        const formatted = now.toLocaleString("id-ID", options) + " WIB";
+        currentTimeDiv.textContent = "Tanggal dan Waktu: " + formatted;
+      }
+
+      // Fungsi untuk countdown
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = releaseDate.getTime() - now;
+        if (distance > 0) {
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          );
+          const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60)
+          );
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+          countdownDiv.innerHTML = `
+          <table style="color: white; margin: 0 auto; font-size: 1.2rem; border-collapse: collapse;">
+            <tr>
+              <td style="padding: 0.5rem; text-align: center;">Hari</td>
+              <td style="padding: 0.5rem; text-align: center;">:</td>
+              <td style="padding: 0.5rem; text-align: center; font-weight: bold;">${days}</td>
+              <td style="padding: 0.5rem; text-align: center;">|</td>
+              <td style="padding: 0.5rem; text-align: center;">Jam</td>
+              <td style="padding: 0.5rem; text-align: center;">:</td>
+              <td style="padding: 0.5rem; text-align: center; font-weight: bold;">${hours}</td>
+              <td style="padding: 0.5rem; text-align: center;">|</td>
+              <td style="padding: 0.5rem; text-align: center;">Menit</td>
+              <td style="padding: 0.5rem; text-align: center;">:</td>
+              <td style="padding: 0.5rem; text-align: center; font-weight: bold;">${minutes}</td>
+              <td style="padding: 0.5rem; text-align: center;">|</td>
+              <td style="padding: 0.5rem; text-align: center;">Detik</td>
+              <td style="padding: 0.5rem; text-align: center;">:</td>
+              <td style="padding: 0.5rem; text-align: center; font-weight: bold;">${seconds}</td>
+            </tr>
+          </table>
+        `;
+          // Button disabled during countdown
+        } else {
+          countdownDiv.innerHTML =
+            '<span class="glowing-gold" style="font-size: 1.5rem; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">Pengumuman Sudah Dimulai!</span>';
+          // Button enabled when countdown finishes
+        }
+      }
+
+      // Update waktu setiap detik
+      setInterval(updateCurrentTime, 1000);
+      updateCurrentTime(); // Update awal
+
+      // Update countdown setiap detik
+      setInterval(updateCountdown, 1000);
+      updateCountdown(); // Update awal
+
+      // Data synchronization is now handled via localStorage
+      console.log("Data synchronization enabled via localStorage");
+
+      // Manual refresh function
+      function manualRefresh() {
+        console.log("Manual refresh triggered");
+
+        loadStudentsFromStorage();
+        updateCountdown();
+
+        // Show success message
+        if (typeof showAlert === "function") {
+          showAlert("✅ Data berhasil di-refresh!", "success");
+        } else {
+          alert("Data berhasil di-refresh!");
+        }
+      }
+
+      // Add refresh button to the page
+      function addRefreshButton() {
+        const refreshBtn = document.createElement("button");
+        refreshBtn.id = "manual-refresh-btn";
+        refreshBtn.innerHTML = "🔄 Refresh Data";
+        refreshBtn.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid #4f46e5;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #4f46e5;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      `;
+
+        refreshBtn.addEventListener("click", manualRefresh);
+        refreshBtn.addEventListener("mouseenter", function () {
+          this.style.transform = "scale(1.1)";
+          this.style.boxShadow = "0 6px 20px rgba(79, 70, 229, 0.4)";
+        });
+        refreshBtn.addEventListener("mouseleave", function () {
+          this.style.transform = "scale(1)";
+          this.style.boxShadow = "0 4px 12px rgba(0,0,0,0.2)";
+        });
+
+        document.body.appendChild(refreshBtn);
+      }
+
+      // Add refresh button when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        addRefreshButton();
+      });
+
+      // Check for URL parameters and auto-search
+      function checkURLParameters() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentName = urlParams.get("name");
+        const studentId = urlParams.get("id");
+
+        if (studentName || studentId) {
+          // Wait a moment for page to load, then auto-search
+          setTimeout(() => {
+            const searchInput = document.getElementById("name-input");
+            if (studentName) {
+              searchInput.value = decodeURIComponent(studentName);
+            } else if (studentId) {
+              // Find student by ID and fill name
+              for (const key in students) {
+                if (key === studentId) {
+                  searchInput.value = students[key].nama;
+                  break;
+                }
+              }
+            }
+
+            // Auto-submit the search
+            if (searchInput.value) {
+              const form = document.getElementById("check-form");
+              form.dispatchEvent(new Event("submit"));
+            }
+          }, 500);
+        }
+      }
+
+      // Cek akses waktu
+      function isAccessAllowed() {
+        const now = new Date();
+        return now >= releaseDate;
+      }
+
+      // Data admin
+      const adminCredentials = [{ user: "ADMIN", pass: "admin" }];
+
+      // Kembali ke halaman sambutan
+      backBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log("Back button clicked");
+        checkPage.style.display = "none";
+        welcomePage.style.display = "block";
+        resetCheckPage();
+      });
+
+      // Admin access is now available via text link
+
+      // Check graduation button event listener
+      const checkGraduationBtn = document.getElementById(
+        "check-graduation-btn"
+      );
+      if (checkGraduationBtn) {
+        checkGraduationBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          console.log("Check graduation button clicked");
+          if (isAccessAllowed()) {
+            window.location.href = "cek-kelulusan.html";
+          } else {
+            const now = new Date().getTime();
+            const distance = releaseDate.getTime() - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+              (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+            );
+            const minutes = Math.floor(
+              (distance % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            alert(
+              `Pengumuman kelulusan belum dimulai. Sisa waktu: ${days} hari ${hours} jam ${minutes} menit ${seconds} detik. Harap tunggu hingga pukul 21.55 WIB tanggal 8 September 2025.`
+            );
+          }
+        });
+
+        // Add touch event support for check graduation button
+        checkGraduationBtn.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          console.log("Check graduation button touchstart");
+        });
+      }
+
+      // Admin button event listener
+      const mainAdminBtn = document.getElementById("main-admin-btn");
+      if (mainAdminBtn) {
+        mainAdminBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          console.log("Admin button clicked");
+          window.location.href = "admin-login.html";
+        });
+
+        // Add touch event support for admin button
+        mainAdminBtn.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          console.log("Admin button touchstart");
+        });
+      }
+
+      // Reset halaman cek kelulusan
+      function resetCheckPage() {
+        resultDiv.innerHTML = "";
+        nameInput.value = "";
+        nameInput.disabled = false;
+        nameInput.style.display = "block";
+        nameLabel.style.display = "block";
+        checkForm.querySelector("#check-btn").textContent = "Cek Kelulusan";
+      }
+
+      // Submit form cek kelulusan
+      checkForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!isAccessAllowed()) {
+          alert(
+            "Pengumuman kelulusan belum dimulai. Harap dicek sesuai waktu yang telah ditentukan pada pukul 21.55 WIB tanggal 8 September 2025."
+          );
+          return;
+        }
+
+        const inputName = nameInput.value.trim().toUpperCase();
+        if (!inputName) {
+          resultDiv.innerHTML =
+            '<div class="result-not-found">Mohon masukkan nama siswa atau ID peserta.</div>';
+          nameInput.focus();
+          return;
+        }
+
+        // Show loading state
+        resultDiv.innerHTML =
+          '<div style="text-align: center; padding: 20px;"><div style="display: inline-block; width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #4f46e5; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 10px; color: #6b7280;">Mencari data...</p></div>';
+
+        // Cari siswa berdasarkan nama atau ID
+        let found = null;
+        let foundKey = null;
+        for (const key in students) {
+          if (students.hasOwnProperty(key)) {
+            const s = students[key];
+            // Cek berdasarkan nama lengkap
+            if (s.nama.toLowerCase() === inputName.toLowerCase()) {
+              found = s;
+              foundKey = key;
+              break;
+            }
+            // Cek berdasarkan ID peserta
+            if (key.toLowerCase() === inputName.toLowerCase()) {
+              found = s;
+              foundKey = key;
+              break;
+            }
+          }
+        }
+        if (found) {
+          if (found.status === "TIDAK LULUS") {
+            // Show result in red styling for TIDAK LULUS students
+            resultDiv.innerHTML = `
+            <div class="result-not-found">
+              <h3>💪 ${found.nama}</h3>
+              <p>ID Peserta: <strong>${foundKey}</strong></p>
+              <p>Anda telah mengikuti proses seleksi Tunas Gurindam Corps Angkatan 7 2025/2026.</p>
+              <p>Status Anda: <strong>TIDAK LULUS</strong></p>
+              <p>Jangan berkecil hati! Kegagalan adalah bagian dari perjalanan menuju kesuksesan. Teruslah belajar, berkembang, dan persiapkan diri untuk kesempatan berikutnya.</p>
+              <p>Kami yakin Anda akan berhasil! 💪</p>
+            </div>
+          `;
+          } else {
+            // Redirect to individual detail page for LULUS students
+            const studentName = encodeURIComponent(found.nama);
+            window.location.href = `student-detail.html?name=${studentName}`;
+          }
+        } else {
+          resultDiv.innerHTML =
+            '<div class="result-not-found">Maaf, nama lengkap atau ID peserta tidak ditemukan. Pastikan penulisan sudah benar (contoh: BAIM atau TGC00007).</div>';
+        }
+      });
+
+      // Enhanced mobile input handling
+      nameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      // Prevent double-tap zoom on mobile
+      let lastTouchEnd = 0;
+      document.addEventListener(
+        "touchend",
+        function (event) {
+          const now = new Date().getTime();
+          if (now - lastTouchEnd <= 300) {
+            event.preventDefault();
+          }
+          lastTouchEnd = now;
+        },
+        false
+      );
+
+      // Improve form submission on mobile
+      checkForm.addEventListener("touchstart", function () {
+        // Add visual feedback for touch
+        this.style.transform = "scale(0.99)";
+      });
+
+      checkForm.addEventListener("touchend", function () {
+        // Remove visual feedback
+        this.style.transform = "scale(1)";
+      });
+
+      // Fix input focus issues on mobile
+      nameInput.addEventListener("focus", function () {
+        // Scroll input into view on mobile
+        setTimeout(() => {
+          this.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 300);
+      });
+
+      // Prevent form zoom on mobile
+      nameInput.addEventListener("touchstart", function () {
+        this.style.fontSize = "16px";
+      });
+
+
+      // Background Music Auto-play
+      const bgMusic = document.getElementById("bg-music");
+      let autoplayAttempted = false;
+
+      // Function to play background music
+      function playBackgroundMusic() {
+        if (!bgMusic) return;
+
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              console.log("Background music started playing");
+            })
+            .catch((error) => {
+              console.log("Autoplay blocked:", error);
+              // Show message to user about autoplay being blocked
+              if (!autoplayAttempted) {
+                setTimeout(() => {
+                  alert("Musik latar tidak dapat dimainkan otomatis. Klik di mana saja pada halaman untuk memulai musik.");
+                }, 1000);
+              }
+            });
+        }
+        autoplayAttempted = true;
+      }
+
+      // Try to autoplay music when page loads
+      document.addEventListener("DOMContentLoaded", () => {
+        // Small delay to ensure audio element is ready
+        setTimeout(() => {
+          playBackgroundMusic();
+        }, 500);
+      });
+
+      // Handle music end (loop)
+      if (bgMusic) {
+        bgMusic.addEventListener("ended", () => {
+          console.log("Music ended, restarting...");
+          playBackgroundMusic();
+        });
+      }
+
+      // Handle page interaction to play music (fallback for autoplay block)
+      function handlePageInteraction(event) {
+        if (autoplayAttempted) return; // Only try once
+
+        console.log("Page interaction detected - attempting to play music");
+        playBackgroundMusic();
+      }
+
+      // Add event listeners for page-wide music activation
+      document.addEventListener("click", handlePageInteraction);
+      document.addEventListener("touchstart", handlePageInteraction);
+      document.addEventListener("keydown", handlePageInteraction);
+
+      // Fix viewport issues on mobile
+      function fixViewportHeight() {
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty("--vh", `${vh}px`);
+      }
+
+      window.addEventListener("resize", fixViewportHeight);
+      window.addEventListener("orientationchange", fixViewportHeight);
+      fixViewportHeight();
+    </script>
+  </body>
+</html>

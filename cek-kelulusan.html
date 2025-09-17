@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Cek Kelulusan - Tunas Gurindam Corps</title>
+
+
+    <style>
+      /* Global mobile-first styles */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+
+      /* Allow text selection only on specific elements */
+      input,
+      textarea,
+      button,
+      .result-passed,
+      .result-not-found,
+      .result-admin {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+
+      /* Ensure buttons are clickable */
+      button {
+        pointer-events: auto !important;
+        cursor: pointer !important;
+      }
+
+      /* Gradien biru dominan */
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #3b82f6, #1e40af);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        min-height: calc(var(--vh, 1vh) * 100); /* Fix for mobile viewport */
+        text-align: center;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Container umum */
+      .container {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        padding: 2.5rem 3rem;
+        max-width: 600px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+        width: 90%;
+        position: relative;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #1e40af;
+      }
+
+      /* Logo bulat */
+      .logo-circle {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        user-select: none;
+      }
+
+      /* Logo gambar */
+      .logo-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        line-height: 1.3;
+        user-select: none;
+        color: #1e40af;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+        font-size: 1.8rem;
+        user-select: none;
+        color: #1e40af;
+      }
+
+      /* Form layout dengan kolom */
+      .form-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .form-section {
+        background: rgba(59, 130, 246, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .form-section h4 {
+        color: #1e40af;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+        user-select: none;
+        color: #1e40af;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        font-size: 16px; /* Prevents zoom on iOS/Android */
+        border-radius: 8px;
+        border: 2px solid #3b82f6;
+        margin-bottom: 1.2rem;
+        box-sizing: border-box;
+        transition: border-color 0.3s ease;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-color: white;
+        min-height: 48px; /* Better touch target */
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        outline: none;
+        border-color: #1e40af;
+        box-shadow: 0 0 8px rgba(30, 64, 175, 0.3);
+        transform: none; /* Prevent zoom on focus */
+      }
+
+      /* Prevent zoom on input focus for mobile */
+      @media screen and (max-width: 768px) {
+        input[type="text"],
+        input[type="password"] {
+          font-size: 16px !important;
+          transform: translateZ(0);
+          -webkit-transform: translateZ(0);
+        }
+      }
+
+      #check-btn,
+      #back-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+
+      #result {
+        margin-top: 1.5rem;
+        font-weight: 700;
+        font-size: 1.2rem;
+        min-height: 3rem;
+        user-select: text;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Tombol */
+      button {
+        background-color: #2563eb;
+        border: none;
+        color: white;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.6);
+        min-height: 48px; /* Better touch target */
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+      }
+
+      button:hover {
+        background-color: #1e40af;
+        box-shadow: 0 6px 18px rgba(30, 64, 175, 0.8);
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(30, 64, 175, 0.6);
+      }
+
+      /* Better touch feedback for mobile */
+      @media (hover: none) and (pointer: coarse) {
+        button:hover {
+          transform: none;
+          background-color: #2563eb;
+        }
+
+        button:active {
+          background-color: #1e40af;
+          transform: scale(0.98);
+        }
+      }
+
+      /* Styles for result display */
+      .result-passed {
+        color: #22c55e;
+        font-size: 1.6rem;
+        font-weight: 800;
+        animation: fadeInUp 1s ease-out, glow 2s ease-in-out infinite alternate;
+        text-align: center;
+        margin: 1.5rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(34, 197, 94, 0.1),
+          rgba(34, 197, 94, 0.05)
+        );
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        border: 2px solid #22c55e;
+        box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .result-passed::before {
+        content: "🎉";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        animation: bounce 1s ease-in-out;
+      }
+
+      .result-passed::after {
+        content: "✅";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        animation: bounce 1s ease-in-out 0.2s;
+      }
+
+      .result-not-found {
+        color: #ef4444;
+        font-size: 1.4rem;
+        font-weight: 700;
+        animation: fadeIn 0.8s ease-in, shake 0.5s ease-in-out 0.8s;
+        text-align: center;
+        margin: 1.5rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.1),
+          rgba(239, 68, 68, 0.05)
+        );
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        border: 2px solid #ef4444;
+        box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3);
+        position: relative;
+      }
+
+      .result-not-found::before {
+        content: "❌";
+        font-size: 2rem;
+        position: absolute;
+        top: 10px;
+        left: 20px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+        to {
+          box-shadow: 0 8px 25px rgba(34, 197, 94, 0.6),
+            0 0 30px rgba(34, 197, 94, 0.4);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container {
+          padding: 1.8rem 2rem;
+          margin: 1rem;
+        }
+        .logo-circle {
+          width: 80px;
+          height: 80px;
+        }
+        h1,
+        h2 {
+          font-size: 1.6rem;
+        }
+        button {
+          padding: 0.8rem 2.5rem;
+          font-size: 1.2rem;
+          min-height: 48px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 1.5rem 1.8rem;
+          margin: 0.5rem;
+        }
+        .logo-circle {
+          width: 70px;
+          height: 70px;
+        }
+        h1,
+        h2 {
+          font-size: 1.4rem;
+        }
+        button {
+          padding: 0.9rem 2rem;
+          font-size: 1.1rem;
+          min-height: 48px;
+        }
+        input[type="text"],
+        input[type="password"] {
+          padding: 0.8rem 1rem;
+          font-size: 16px !important;
+          min-height: 48px;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+        }
+      }
+
+      /* Extra small screens (Android phones) */
+      @media (max-width: 360px) {
+        .container {
+          padding: 1.2rem 1.5rem;
+          margin: 0.3rem;
+          max-width: 95%;
+        }
+        .logo-circle {
+          width: 60px;
+          height: 60px;
+        }
+        h1,
+        h2 {
+          font-size: 1.3rem;
+          line-height: 1.2;
+        }
+        button {
+          padding: 1rem 1.5rem;
+          font-size: 1rem;
+          min-height: 48px;
+          width: 100%;
+          margin-bottom: 0.5rem;
+        }
+        input[type="text"],
+        input[type="password"] {
+          padding: 0.9rem 1rem;
+          font-size: 16px !important;
+          min-height: 48px;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+          border-radius: 12px;
+        }
+        .result-passed,
+        .result-not-found {
+          font-size: 1.4rem;
+          padding: 1rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Music -->
+    <audio id="bg-music" autoplay loop preload="auto">
+      <source
+        src="Awarding Background Music for Nomination Show and Ceremony Opening.mp3"
+        type="audio/mpeg"
+      />
+      Your browser does not support the audio element.
+    </audio>
+    <!-- Halaman Cek Kelulusan -->
+    <div class="container" role="main" aria-label="Halaman cek kelulusan">
+      <div class="logo-circle" aria-hidden="true">
+        <img
+          src="242104513_266398215333645_4612524844173446882_n.jpg"
+          alt="Logo TGC"
+          class="logo-image"
+          aria-label="Logo Tunas Gurindam Corps"
+        />
+      </div>
+      <h1>PENGUMUMAN KELULUSAN</h1>
+      <h2>Cek Status Kelulusan Anda</h2>
+      <p
+        id="current-time"
+        style="font-size: 0.9rem; color: #3b82f6; margin-bottom: 1rem"
+      ></p>
+
+      <form id="check-form" autocomplete="off" aria-describedby="desc-check">
+        <div class="form-section">
+          <h4>🔍 Input Data Peserta</h4>
+          <label for="name-input">Masukkan Nama Lengkap atau ID Peserta:</label>
+          <input
+            type="text"
+            id="name-input"
+            name="name"
+            placeholder="Contoh: AHMAD atau TGC00001"
+            aria-required="true"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <button type="submit" id="check-btn">🚀 Cek Kelulusan</button>
+        <button
+          type="button"
+          id="back-btn"
+          style="background-color: #6b7280; margin-top: 1rem"
+        >
+          ← Kembali ke Beranda
+        </button>
+      </form>
+
+      <div id="result" role="alert" aria-live="polite"></div>
+    </div>
+
+    <script>
+      // Mobile error handling and compatibility fixes
+      window.addEventListener("error", function (e) {
+        console.log("Error caught:", e.error);
+        // Prevent errors from breaking the app
+        return true;
+      });
+
+      window.addEventListener("unhandledrejection", function (e) {
+        console.log("Unhandled promise rejection:", e.reason);
+        e.preventDefault();
+      });
+
+      // Prevent context menu on mobile
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      // Prevent text selection on mobile (except inputs)
+      document.addEventListener("selectstart", function (e) {
+        if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+          e.preventDefault();
+        }
+      });
+
+      // Initialize when page loads
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('Loading data from localStorage');
+        loadStudentsFromStorage();
+        getWaktuPengumuman().then(date => {
+          releaseDate = date;
+          checkAccessPermission();
+        });
+      });
+
+      // Fungsi untuk menyimpan data siswa ke localStorage
+      function saveStudentsToStorage() {
+        try {
+          localStorage.setItem("tunasGurindamStudents", JSON.stringify(students));
+          console.log('Students saved to localStorage');
+        } catch (error) {
+          console.error('Error saving to localStorage:', error);
+        }
+      }
+
+      // Legacy localStorage functions (fallback)
+      function saveStudentsToStorage() {
+        try {
+          localStorage.setItem("tunasGurindamStudents", JSON.stringify(students));
+        } catch (e) {
+          console.log("LocalStorage error:", e);
+          alert("Terjadi kesalahan saat menyimpan data. Silakan refresh halaman.");
+        }
+      }
+
+      function loadStudentsFromStorage() {
+        try {
+          const saved = localStorage.getItem("tunasGurindamStudents");
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            Object.keys(students).forEach((key) => delete students[key]);
+            Object.assign(students, parsed);
+          } else {
+            saveStudentsToStorage();
+          }
+        } catch (e) {
+          console.log("Error loading data:", e);
+          saveStudentsToStorage();
+        }
+      }
+
+      // Data siswa awal
+      let students = {
+        TGC00001: { nama: "AHMAD", status: "LULUS" },
+        TGC00002: { nama: "SITI", status: "LULUS" },
+        TGC00003: { nama: "BUDI", status: "TIDAK LULUS" },
+        TGC00004: { nama: "RINA", status: "LULUS" },
+        TGC00005: { nama: "DENI", status: "LULUS" },
+        TGC00006: { nama: "LINA", status: "TIDAK LULUS" },
+        TGC00007: { nama: "BAIM", status: "LULUS" },
+        TGC00008: { nama: "FARAH", status: "LULUS" },
+        TGC00009: { nama: "GILANG", status: "TIDAK LULUS" },
+        TGC00010: { nama: "HANA", status: "LULUS" },
+        TGC00011: { nama: "DONI", status: "TIDAK LULUS" },
+        TGC00012: { nama: "SARI", status: "TIDAK LULUS" },
+        TGC00013: { nama: "REZA", status: "LULUS" },
+        TGC00014: { nama: "NOVA", status: "TIDAK LULUS" },
+        TGC00015: { nama: "ANDI", status: "LULUS" },
+        TGC00016: { nama: "OKA", status: "LULUS" },
+      };
+
+      // Muat data dari localStorage saat halaman dimuat
+      loadStudentsFromStorage();
+
+      // Waktu pengumuman dibuka
+      function getWaktuPengumuman() {
+        return new Promise((resolve) => {
+          // Check localStorage first
+          const saved = localStorage.getItem("tunasGurindamReleaseDate");
+          if (saved) {
+            resolve(new Date(saved));
+            return;
+          }
+
+          // For testing purposes, set release date to current time + 1 minute
+          // Comment out this line and uncomment the line below for production
+          resolve(new Date(Date.now() + 60000)); // Current time + 1 minute
+
+          // Production release date:
+          // resolve(new Date(Date.UTC(2025, 8, 8, 14, 55, 0))); // bulan 8 = September (0-based)
+        });
+      }
+
+      let releaseDate;
+      // Initialize release date
+      getWaktuPengumuman().then(date => {
+        releaseDate = date;
+        checkAccessPermission();
+      });
+
+      // Elemen DOM
+      const checkForm = document.getElementById("check-form");
+      const nameInput = document.getElementById("name-input");
+      const resultDiv = document.getElementById("result");
+      const currentTimeDiv = document.getElementById("current-time");
+      const backBtn = document.getElementById("back-btn");
+
+      // Fungsi untuk update tanggal dan waktu
+      function updateCurrentTime() {
+        const now = new Date();
+        const options = {
+          timeZone: "Asia/Jakarta",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        };
+        const formatted = now.toLocaleString("id-ID", options) + " WIB";
+        currentTimeDiv.textContent = "Tanggal dan Waktu: " + formatted;
+      }
+
+      // Update waktu setiap detik
+      setInterval(updateCurrentTime, 1000);
+      updateCurrentTime(); // Update awal
+
+      // Fungsi untuk mengecek izin akses berdasarkan waktu
+      function checkAccessPermission() {
+        const now = new Date();
+        const container = document.querySelector('.container');
+
+        if (!releaseDate) {
+          // Jika releaseDate belum tersedia, tunggu sebentar
+          setTimeout(checkAccessPermission, 1000);
+          return;
+        }
+
+        if (now < releaseDate) {
+          // Akses belum dibolehkan
+          showAccessRestriction(container);
+        } else {
+          // Akses sudah dibolehkan
+          showNormalAccess(container);
+        }
+      }
+
+      // Fungsi untuk menampilkan pesan pembatasan akses
+      function showAccessRestriction(container) {
+        const formSection = document.querySelector('.form-container');
+        const resultDiv = document.getElementById('result');
+
+        // Sembunyikan form
+        if (formSection) formSection.style.display = 'none';
+
+        // Tampilkan pesan pembatasan
+        const restrictionMessage = document.createElement('div');
+        restrictionMessage.id = 'access-restriction';
+        restrictionMessage.innerHTML = `
+          <div style="text-align: center; padding: 2rem; background: rgba(255, 255, 255, 0.95); border-radius: 15px; margin: 1rem 0; border: 2px solid #f59e0b;">
+            <h3 style="color: #d97706; margin-bottom: 1rem;">⏰ Pengumuman Belum Dibuka</h3>
+            <p style="color: #1e40af; margin-bottom: 1.5rem; font-size: 1.1rem;">
+              Pengumuman kelulusan akan dibuka pada:
+            </p>
+            <div id="countdown-timer" style="font-size: 1.4rem; font-weight: bold; color: #d97706; margin-bottom: 1rem;"></div>
+            <p style="color: #6b7280; font-size: 0.9rem;">
+              Silakan kembali lagi nanti untuk mengecek status kelulusan Anda.
+            </p>
+          </div>
+        `;
+
+        // Sisipkan setelah judul utama
+        const mainTitle = container.querySelector('h1');
+        mainTitle.insertAdjacentElement('afterend', restrictionMessage);
+
+        // Mulai countdown timer
+        startCountdownTimer();
+      }
+
+      // Fungsi untuk menampilkan akses normal
+      function showNormalAccess(container) {
+        const restrictionMessage = document.getElementById('access-restriction');
+        const formSection = document.querySelector('.form-container');
+
+        // Hapus pesan pembatasan jika ada
+        if (restrictionMessage) {
+          restrictionMessage.remove();
+        }
+
+        // Tampilkan form
+        if (formSection) formSection.style.display = 'block';
+      }
+
+      // Fungsi untuk memulai countdown timer
+      function startCountdownTimer() {
+        const countdownElement = document.getElementById('countdown-timer');
+
+        function updateCountdown() {
+          const now = new Date();
+          const timeLeft = releaseDate - now;
+
+          if (timeLeft <= 0) {
+            // Waktu sudah tiba, periksa ulang akses
+            checkAccessPermission();
+            return;
+          }
+
+          const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+          let countdownText = '';
+          if (days > 0) {
+            countdownText += `${days} hari `;
+          }
+          countdownText += `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+          if (countdownElement) {
+            countdownElement.textContent = countdownText;
+          }
+        }
+
+        // Update countdown setiap detik
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+
+      // Kembali ke halaman utama
+      backBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log("Back button clicked");
+        window.location.href = "TUNAS GURINDAM.html";
+      });
+
+
+      // Submit form cek kelulusan
+      checkForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const inputName = nameInput.value.trim().toUpperCase();
+        if (!inputName) {
+          resultDiv.innerHTML =
+            '<div class="result-not-found">Mohon masukkan nama siswa atau ID peserta.</div>';
+          nameInput.focus();
+          return;
+        }
+
+        // Show loading state
+        resultDiv.innerHTML =
+          '<div style="text-align: center; padding: 20px;"><div style="display: inline-block; width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #4f46e5; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 10px; color: #6b7280;">Mencari data...</p></div>';
+
+        // Cari siswa berdasarkan nama atau ID
+        let found = null;
+        let foundKey = null;
+        for (const key in students) {
+          if (students.hasOwnProperty(key)) {
+            const s = students[key];
+            // Cek berdasarkan nama lengkap
+            if (s.nama.toLowerCase() === inputName.toLowerCase()) {
+              found = s;
+              foundKey = key;
+              break;
+            }
+            // Cek berdasarkan ID peserta
+            if (key.toLowerCase() === inputName.toLowerCase()) {
+              found = s;
+              foundKey = key;
+              break;
+            }
+          }
+        }
+
+        setTimeout(() => {
+          if (found) {
+            if (found.status === "TIDAK LULUS") {
+              // Show result in red styling for TIDAK LULUS students
+              resultDiv.innerHTML = `
+              <div class="result-not-found">
+                <h3>💪 ${found.nama}</h3>
+                <p>ID Peserta: <strong>${foundKey}</strong></p>
+                <p>Anda telah mengikuti proses seleksi Tunas Gurindam Corps Angkatan 7 2025/2026.</p>
+                <p>Status Anda: <strong>TIDAK LULUS</strong></p>
+                <p>Jangan berkecil hati! Kegagalan adalah bagian dari perjalanan menuju kesuksesan. Teruslah belajar, berkembang, dan persiapkan diri untuk kesempatan berikutnya.</p>
+                <p>Kami yakin Anda akan berhasil! 💪</p>
+              </div>
+            `;
+            } else {
+              // Play celebration music for LULUS students
+              playCelebrationMusic();
+
+              // Show brief celebration message before redirect
+              resultDiv.innerHTML = `
+              <div class="result-passed" style="text-align: center;">
+                <h3>🎉 SELAMAT! 🎉</h3>
+                <p><strong>${found.nama}</strong></p>
+                <p>Anda dinyatakan <strong>LULUS</strong>!</p>
+                <p>🎵 Musik perayaan sedang dimainkan...</p>
+                <p style="font-size: 14px; margin-top: 10px;">Mengalihkan ke halaman detail...</p>
+              </div>
+            `;
+
+              // Redirect to individual detail page after celebration
+              setTimeout(() => {
+                const studentName = encodeURIComponent(found.nama);
+                window.location.href = `student-detail.html?name=${studentName}`;
+              }, 3000); // 3 seconds to enjoy the celebration
+            }
+          } else {
+            resultDiv.innerHTML =
+              '<div class="result-not-found">Maaf, nama lengkap atau ID peserta tidak ditemukan. Pastikan penulisan sudah benar (contoh: BAIM atau TGC00007).</div>';
+          }
+        }, 1500); // Simulate processing time
+      });
+
+      // Enhanced mobile input handling
+      nameInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkForm.dispatchEvent(new Event("submit"));
+        }
+      });
+
+      // Prevent double-tap zoom on mobile
+      let lastTouchEnd = 0;
+      document.addEventListener(
+        "touchend",
+        function (event) {
+          const now = new Date().getTime();
+          if (now - lastTouchEnd <= 300) {
+            event.preventDefault();
+          }
+          lastTouchEnd = now;
+        },
+        false
+      );
+
+      // Improve form submission on mobile
+      checkForm.addEventListener("touchstart", function () {
+        // Add visual feedback for touch
+        this.style.transform = "scale(0.99)";
+      });
+
+      checkForm.addEventListener("touchend", function () {
+        // Remove visual feedback
+        this.style.transform = "scale(1)";
+      });
+
+      // Fix input focus issues on mobile
+      nameInput.addEventListener("focus", function () {
+        // Scroll input into view on mobile
+        setTimeout(() => {
+          this.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 300);
+      });
+
+      // Prevent form zoom on mobile
+      nameInput.addEventListener("touchstart", function () {
+        this.style.fontSize = "16px";
+      });
+
+      // Improve button interactions on mobile
+      document.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("touchstart", function () {
+          this.style.transform = "scale(0.95)";
+        });
+
+        button.addEventListener("touchend", function () {
+          this.style.transform = "scale(1)";
+        });
+      });
+
+      // Fix viewport issues on mobile
+      function fixViewportHeight() {
+        const vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty("--vh", `${vh}px`);
+      }
+
+      window.addEventListener("resize", fixViewportHeight);
+      window.addEventListener("orientationchange", fixViewportHeight);
+      fixViewportHeight();
+
+      // Add background music functionality for check page
+      const bgMusic = document.createElement("audio");
+      bgMusic.id = "bg-music";
+      bgMusic.src = "Awarding Background Music for Nomination Show and Ceremony Opening.mp3";
+      bgMusic.loop = true;
+      bgMusic.preload = "auto";
+      bgMusic.volume = 0.7; // Set volume to 70%
+      document.body.appendChild(bgMusic);
+
+      // Add celebration music for passed students
+      const celebrationMusic = document.createElement("audio");
+      celebrationMusic.id = "celebration-music";
+      celebrationMusic.src = "Awarding Background Music for Nomination Show and Ceremony Opening.mp3"; // You can replace with different celebration music
+      celebrationMusic.loop = false;
+      celebrationMusic.preload = "auto";
+      celebrationMusic.volume = 0.8;
+      document.body.appendChild(celebrationMusic);
+
+      // Add enhanced music control panel
+      const musicControl = document.createElement("div");
+      musicControl.id = "music-control";
+      musicControl.innerHTML = `
+        <div id="music-panel" style="
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 1000;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 10px;
+        ">
+          <button id="music-btn" style="
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #4f46e5;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #4f46e5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+          ">🔊</button>
+
+          <div id="volume-control" style="
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            min-width: 120px;
+          ">
+            <div style="text-align: center; margin-bottom: 8px; font-size: 12px; color: #4f46e5; font-weight: bold;">Volume</div>
+            <input type="range" id="volume-slider" min="0" max="100" value="70" style="
+              width: 100%;
+              -webkit-appearance: none;
+              height: 6px;
+              border-radius: 3px;
+              background: #ddd;
+              outline: none;
+            ">
+            <div style="text-align: center; margin-top: 5px; font-size: 11px; color: #666;">
+              <span id="volume-value">70%</span>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(musicControl);
+
+      // Add enhanced CSS styles for music controls
+      const musicStyles = document.createElement("style");
+      musicStyles.textContent = `
+        #music-btn:hover {
+          transform: scale(1.1);
+          box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+          background: rgba(255, 255, 255, 1);
+        }
+
+        #music-btn.playing {
+          background: linear-gradient(135deg, #22c55e, #16a34a);
+          color: white;
+          border-color: #16a34a;
+          animation: pulse 2s infinite;
+        }
+
+        #music-btn.muted {
+          background: linear-gradient(135deg, #ef4444, #dc2626);
+          color: white;
+          border-color: #dc2626;
+        }
+
+        #music-btn.volume-open {
+          background: linear-gradient(135deg, #f59e0b, #d97706);
+          color: white;
+          border-color: #d97706;
+        }
+
+        #volume-slider::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: #4f46e5;
+          cursor: pointer;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        #volume-slider::-moz-range-thumb {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          background: #4f46e5;
+          cursor: pointer;
+          border: none;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        @keyframes pulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes celebration {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+          100% { transform: scale(1); }
+        }
+
+        .celebration-mode {
+          animation: celebration 0.6s ease-in-out;
+        }
+
+        @media (max-width: 768px) {
+          #music-panel {
+            top: 15px;
+            right: 15px;
+          }
+          #music-btn {
+            width: 45px;
+            height: 45px;
+            font-size: 16px;
+          }
+          #volume-control {
+            min-width: 100px;
+            padding: 8px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          #music-panel {
+            top: 10px;
+            right: 10px;
+          }
+          #music-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 14px;
+          }
+          #volume-control {
+            min-width: 90px;
+            padding: 6px;
+          }
+          #volume-slider {
+            height: 5px;
+          }
+        }
+      `;
+      document.head.appendChild(musicStyles);
+
+      let musicPlaying = false;
+      let volumePanelVisible = false;
+      let celebrationMode = false;
+      const musicBtn = document.getElementById("music-btn");
+      const volumeControl = document.getElementById("volume-control");
+      const volumeSlider = document.getElementById("volume-slider");
+      const volumeValue = document.getElementById("volume-value");
+
+      // Function to update music button state
+      function updateMusicButton() {
+        if (!musicBtn) return;
+
+        if (celebrationMode) {
+          musicBtn.textContent = "🎉";
+          musicBtn.className = "playing celebration-mode";
+          musicBtn.title = "Mode Perayaan - Musik spesial untuk siswa lulus!";
+        } else if (musicPlaying) {
+          musicBtn.textContent = "🔊";
+          musicBtn.className = volumePanelVisible ? "volume-open" : "playing";
+          musicBtn.title = "Musik sedang dimainkan - Klik untuk pause";
+        } else {
+          musicBtn.textContent = "🔇";
+          musicBtn.className = "muted";
+          musicBtn.title = "Musik paused - Klik untuk play";
+        }
+      }
+
+      // Function to toggle volume control panel
+      function toggleVolumeControl() {
+        volumePanelVisible = !volumePanelVisible;
+        if (volumeControl) {
+          volumeControl.style.display = volumePanelVisible ? "block" : "none";
+        }
+        updateMusicButton();
+      }
+
+      // Function to update volume
+      function updateVolume(value) {
+        const volume = value / 100;
+        bgMusic.volume = volume;
+        celebrationMusic.volume = volume;
+        if (volumeValue) {
+          volumeValue.textContent = value + "%";
+        }
+        console.log("Volume updated to:", value + "%");
+      }
+
+      // Function to play celebration music
+      function playCelebrationMusic() {
+        // Pause background music if playing
+        if (musicPlaying) {
+          bgMusic.pause();
+        }
+
+        // Enter celebration mode
+        celebrationMode = true;
+        updateMusicButton();
+
+        const playPromise = celebrationMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              console.log("Celebration music started playing!");
+            })
+            .catch((error) => {
+              console.log("Celebration music autoplay blocked:", error);
+              // Fallback to regular music
+              playMusic();
+            });
+        }
+
+        // Exit celebration mode after music ends
+        celebrationMusic.addEventListener("ended", () => {
+          celebrationMode = false;
+          updateMusicButton();
+          console.log("Celebration music ended");
+        });
+      }
+
+      // Function to play music
+      function playMusic() {
+        // Exit celebration mode if active
+        celebrationMode = false;
+
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              musicPlaying = true;
+              updateMusicButton();
+              console.log("Music started playing on check page");
+            })
+            .catch((error) => {
+              console.log("Autoplay blocked on check page:", error);
+              musicPlaying = false;
+              updateMusicButton();
+              // Show message to user about autoplay being blocked
+              setTimeout(() => {
+                alert("Musik tidak dapat dimainkan otomatis. Klik tombol musik 🔊 untuk memulai musik latar.");
+              }, 1000);
+            });
+        }
+      }
+
+      // Function to pause music
+      function pauseMusic() {
+        if (celebrationMode) {
+          celebrationMusic.pause();
+          celebrationMode = false;
+        } else {
+          bgMusic.pause();
+        }
+        musicPlaying = false;
+        updateMusicButton();
+        console.log("Music paused on check page");
+      }
+
+      // Volume slider event listener
+      if (volumeSlider) {
+        volumeSlider.addEventListener("input", (e) => {
+          updateVolume(e.target.value);
+        });
+      }
+
+      // Music button click handler
+      if (musicBtn) {
+        musicBtn.addEventListener("click", () => {
+          if (musicPlaying) {
+            pauseMusic();
+          } else {
+            playMusic();
+          }
+        });
+
+        // Right-click or long press to toggle volume control
+        musicBtn.addEventListener("contextmenu", (e) => {
+          e.preventDefault();
+          toggleVolumeControl();
+        });
+
+        // Double-click to toggle volume control on mobile
+        let clickCount = 0;
+        musicBtn.addEventListener("click", () => {
+          clickCount++;
+          setTimeout(() => {
+            if (clickCount === 2) {
+              toggleVolumeControl();
+            }
+            clickCount = 0;
+          }, 300);
+        });
+      }
+
+      // Handle music end (loop)
+      bgMusic.addEventListener("ended", () => {
+        console.log("Music ended on check page, restarting...");
+        playMusic();
+      });
+
+      // Handle page interaction to play music
+      function handlePageInteraction(event) {
+        // Don't trigger if clicking on music control button
+        if (event.target.closest("#music-control")) {
+          return;
+        }
+
+        // Don't trigger if music is already playing
+        if (musicPlaying) {
+          return;
+        }
+
+        console.log("Page interaction detected on check page - attempting to play music");
+        // Attempt to play music on any page interaction
+        playMusic();
+      }
+
+      // Add keyboard shortcuts for music control
+      document.addEventListener("keydown", (e) => {
+        // Space bar or 'M' key to toggle music
+        if (e.code === "Space" || e.key.toLowerCase() === "m") {
+          e.preventDefault();
+          if (musicPlaying || celebrationMode) {
+            pauseMusic();
+          } else {
+            playMusic();
+          }
+        }
+        // 'V' key to toggle volume control
+        else if (e.key.toLowerCase() === "v") {
+          e.preventDefault();
+          toggleVolumeControl();
+        }
+        // Arrow keys for volume control
+        else if (volumePanelVisible && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
+          e.preventDefault();
+          const currentVolume = parseInt(volumeSlider.value);
+          const newVolume = e.key === "ArrowUp"
+            ? Math.min(100, currentVolume + 10)
+            : Math.max(0, currentVolume - 10);
+          volumeSlider.value = newVolume;
+          updateVolume(newVolume);
+        }
+      });
+
+      // Add event listeners for page-wide music activation
+      document.addEventListener("click", handlePageInteraction);
+      document.addEventListener("touchstart", handlePageInteraction);
+
+      // Initialize button state and volume
+      updateMusicButton();
+      updateVolume(volumeSlider.value);
+
+      // Background Music Auto-play (simplified)
+      const bgMusicCheck = document.getElementById("bg-music");
+      let autoplayAttemptedCheck = false;
+
+      // Function to play background music
+      function playBackgroundMusicCheck() {
+        if (!bgMusicCheck) return;
+
+        const playPromise = bgMusicCheck.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              console.log("Background music started playing on check page");
+            })
+            .catch((error) => {
+              console.log("Autoplay blocked on check page:", error);
+              // Show message to user about autoplay being blocked
+              if (!autoplayAttemptedCheck) {
+                setTimeout(() => {
+                  alert("Musik latar tidak dapat dimainkan otomatis. Klik di mana saja pada halaman untuk memulai musik.");
+                }, 1000);
+              }
+            });
+        }
+        autoplayAttemptedCheck = true;
+      }
+
+      // Try to autoplay music when page loads
+      document.addEventListener("DOMContentLoaded", () => {
+        // Small delay to ensure audio element is ready
+        setTimeout(() => {
+          playBackgroundMusicCheck();
+        }, 500);
+      });
+
+      // Handle music end (loop)
+      if (bgMusicCheck) {
+        bgMusicCheck.addEventListener("ended", () => {
+          console.log("Music ended on check page, restarting...");
+          playBackgroundMusicCheck();
+        });
+      }
+
+      // Handle page interaction to play music (fallback for autoplay block)
+      function handlePageInteractionCheck(event) {
+        if (autoplayAttemptedCheck) return; // Only try once
+
+        console.log("Page interaction detected on check page - attempting to play music");
+        playBackgroundMusicCheck();
+      }
+
+      // Add event listeners for page-wide music activation
+      document.addEventListener("click", handlePageInteractionCheck);
+      document.addEventListener("touchstart", handlePageInteractionCheck);
+      document.addEventListener("keydown", handlePageInteractionCheck);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan Tunas Gurindam Corps Akt 7 2025/2026</title>
+
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        .logo-circle {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        a {
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.6);
+            display: inline-block;
+            min-width: 200px;
+        }
+        a:hover {
+            background-color: #1e40af;
+            box-shadow: 0 6px 18px rgba(30, 64, 175, 0.8);
+            transform: translateY(-1px);
+        }
+        .countdown-container {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fbbf24;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 0.5rem;
+            min-width: 60px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .time-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fbbf24;
+            display: block;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .countdown-message {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+        }
+
+        .button-disabled {
+            background-color: #6b7280 !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(107, 114, 128, 0.4) !important;
+        }
+
+        .button-disabled:hover {
+            background-color: #6b7280 !important;
+            transform: none !important;
+            box-shadow: 0 2px 8px rgba(107, 114, 128, 0.4) !important;
+        }
+
+        .button-enabled {
+            background-color: #2563eb !important;
+            cursor: pointer !important;
+            opacity: 1;
+            pointer-events: auto;
+            animation: buttonGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes buttonGlow {
+            from {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.6);
+            }
+            to {
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.9), 0 0 20px rgba(37, 99, 235, 0.4);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .logo-circle {
+                width: 100px;
+                height: 100px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+            a {
+                padding: 0.8rem 1.5rem;
+                min-width: 180px;
+            }
+            .countdown-timer {
+                font-size: 1.8rem;
+            }
+            .countdown-container {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-circle">
+            <img src="242104513_266398215333645_4612524844173446882_n.jpg" alt="Logo TGC" class="logo-image">
+        </div>
+        <h1>PENGUMUMAN KELULUSAN ANGGOTA TUNAS GURINDAM CORPS ANGKATAN 7 TAHUN 2025/2026</h1>
+
+        <div class="countdown-container" id="countdown-container">
+            <div class="countdown-title">⏰ Waktu Pengumuman Kelulusan</div>
+            <div class="countdown-timer" id="countdown-timer">--:--:--</div>
+            <div class="countdown-message" id="countdown-message">Menunggu pengaturan waktu dari admin...</div>
+        </div>
+
+        <div class="links">
+            <a href="cek-kelulusan.html" id="cek-kelulusan-btn" class="button-disabled">🎓 Cek Kelulusan</a>
+            <a href="admin-login.html">🔐 Admin Panel</a>
+        </div>
+    </div>
+
+    <script>
+        // Countdown functionality
+        let releaseDate = null;
+        let countdownInterval = null;
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Loading release date from localStorage');
+            loadReleaseDateFromStorage();
+        });
+
+        // Load release date from localStorage
+        function loadReleaseDateFromStorage() {
+            const saved = localStorage.getItem("tunasGurindamReleaseDate");
+            if (saved) {
+                releaseDate = new Date(saved);
+            } else {
+                // No release date set, set to 11:55 today
+                const today = new Date();
+                today.setHours(11, 55, 0, 0);
+                releaseDate = today;
+                localStorage.setItem("tunasGurindamReleaseDate", releaseDate.toISOString());
+                console.log('Release date set to 11:55 today in localStorage');
+            }
+            updateCountdownDisplay();
+            checkButtonAccess();
+        }
+
+        // Load release date from localStorage (fallback)
+        function loadReleaseDateFromStorage() {
+            const saved = localStorage.getItem("tunasGurindamReleaseDate");
+            if (saved) {
+                releaseDate = new Date(saved);
+            } else {
+                // No release date set, set to 11:55 today
+                const today = new Date();
+                today.setHours(11, 55, 0, 0);
+                releaseDate = today;
+                localStorage.setItem("tunasGurindamReleaseDate", releaseDate.toISOString());
+                console.log('Release date set to 11:55 today in localStorage');
+            }
+            updateCountdownDisplay();
+            checkButtonAccess();
+        }
+
+        // Update countdown display
+        function updateCountdownDisplay() {
+            const countdownTimer = document.getElementById('countdown-timer');
+            const countdownMessage = document.getElementById('countdown-message');
+            const countdownContainer = document.getElementById('countdown-container');
+
+            if (!releaseDate) {
+                countdownTimer.textContent = '--:--:--';
+                countdownMessage.textContent = 'Waktu pengumuman belum ditentukan oleh admin';
+                countdownContainer.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                return;
+            }
+
+            const now = new Date();
+            const timeLeft = releaseDate - now;
+
+            if (timeLeft <= 0) {
+                // Time has passed
+                countdownTimer.textContent = '00:00:00';
+                countdownMessage.textContent = '🎉 Pengumuman kelulusan sudah dibuka!';
+                countdownContainer.style.borderColor = '#22c55e';
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+                return;
+            }
+
+            // Clear any existing interval
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            // Start countdown
+            countdownInterval = setInterval(() => {
+                const now = new Date();
+                const timeLeft = releaseDate - now;
+
+                if (timeLeft <= 0) {
+                    updateCountdownDisplay();
+                    checkButtonAccess();
+                    return;
+                }
+
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                // Create countdown display with separate units
+                countdownTimer.innerHTML = '';
+
+                if (days > 0) {
+                    const daysUnit = document.createElement('div');
+                    daysUnit.className = 'time-unit';
+                    daysUnit.innerHTML = `
+                        <span class="time-value">${days}</span>
+                        <span class="time-label">Hari</span>
+                    `;
+                    countdownTimer.appendChild(daysUnit);
+                }
+
+                const hoursUnit = document.createElement('div');
+                hoursUnit.className = 'time-unit';
+                hoursUnit.innerHTML = `
+                    <span class="time-value">${hours.toString().padStart(2, '0')}</span>
+                    <span class="time-label">Jam</span>
+                `;
+                countdownTimer.appendChild(hoursUnit);
+
+                const minutesUnit = document.createElement('div');
+                minutesUnit.className = 'time-unit';
+                minutesUnit.innerHTML = `
+                    <span class="time-value">${minutes.toString().padStart(2, '0')}</span>
+                    <span class="time-label">Menit</span>
+                `;
+                countdownTimer.appendChild(minutesUnit);
+
+                const secondsUnit = document.createElement('div');
+                secondsUnit.className = 'time-unit';
+                secondsUnit.innerHTML = `
+                    <span class="time-value">${seconds.toString().padStart(2, '0')}</span>
+                    <span class="time-label">Detik</span>
+                `;
+                countdownTimer.appendChild(secondsUnit);
+                countdownMessage.textContent = 'Pengumuman kelulusan akan dibuka dalam:';
+                countdownContainer.style.borderColor = '#fbbf24';
+            }, 1000);
+        }
+
+        // Check button access based on time
+        function checkButtonAccess() {
+            const cekBtn = document.getElementById('cek-kelulusan-btn');
+
+            if (!releaseDate) {
+                // No release date set, keep button disabled
+                cekBtn.classList.remove('button-enabled');
+                cekBtn.classList.add('button-disabled');
+                cekBtn.style.pointerEvents = 'none';
+                return;
+            }
+
+            const now = new Date();
+            const timeLeft = releaseDate - now;
+
+            if (timeLeft <= 0) {
+                // Time has passed, enable button
+                cekBtn.classList.remove('button-disabled');
+                cekBtn.classList.add('button-enabled');
+                cekBtn.style.pointerEvents = 'auto';
+                cekBtn.href = 'cek-kelulusan.html';
+            } else {
+                // Time not yet reached, disable button
+                cekBtn.classList.remove('button-enabled');
+                cekBtn.classList.add('button-disabled');
+                cekBtn.style.pointerEvents = 'none';
+                cekBtn.removeAttribute('href');
+            }
+        }
+
+        // Handle storage changes (for localStorage fallback)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'tunasGurindamReleaseDate') {
+                console.log('Release date changed in another tab');
+                loadReleaseDateFromStorage();
+            }
+        });
+    </script>
+</body>
+</html>
